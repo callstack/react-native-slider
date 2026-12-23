@@ -16,6 +16,12 @@
         <img src="https://img.shields.io/npm/l/@react-native-community/slider.svg" alt="License" />
     </a>
 </p>
+
+> ⚠️ **Note: `v5` of Slider, as of version 5.2.2 is no longer maintained.**
+>
+> Starting with v6.0.0 Slider has moved to [`@callstack/slider`](https://www.npmjs.com/package/@callstack/slider) and all further work and new features goes into `v6` package.
+> Please use it in new and existing projects.
+
 <p align="center">
   React Native component used to select a single value from a range of values.
   <br>Currently supported on following platforms:
