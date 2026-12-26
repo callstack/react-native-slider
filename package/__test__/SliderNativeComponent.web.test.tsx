@@ -13,7 +13,7 @@ describe("RCTSliderWebComponent", () => {
       addEventListener: jest.fn(),
       removeEventListener: jest.fn(),
     };
-    Object.assign(global, listeners, {document: listeners});
+    Object.assign(globalThis, listeners, {document: listeners});
   });
 
   // Without a layout the track is 1px wide and starts at x = 0,
