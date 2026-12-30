@@ -274,6 +274,18 @@ final class SliderModel: ObservableObject {
 
     return lowerLimit.clamped(to: range)...upperLimit.clamped(to: range)
   }
+
+  /// Whether the left thumb is the one to catch a touch where the two of them overlap.
+  ///
+  /// Two thumbs standing together can only be pulled apart by the one with room to move:
+  /// the right one at the lower limit, the left one at the upper limit. So the left thumb
+  /// goes on top once it is past the middle of what the thumbs can travel, and stays below
+  /// the right one until then.
+  var leftThumbOnTop: Bool {
+    let limits = self.limits
+
+    return valueLeft > (limits.lowerBound + limits.upperBound) / 2
+  }
 }
 
 /// Where the thumbs of the slider sit in a view of the given size.
@@ -629,7 +641,7 @@ struct RNCRangedSliderContent: View {
         if model.ranged {
           thumb(.right, size: thumbSize, offset: geometry.rightOffset, range: range, travel: geometry.travel)
           thumb(.left, size: thumbSize, offset: geometry.leftOffset, range: range, travel: geometry.travel)
-            .zIndex(model.valueLeft >= range.upperBound ? 1 : 0)
+            .zIndex(model.leftThumbOnTop ? 1 : -1)
         } else {
           thumb(.single, size: thumbSize, offset: geometry.leftOffset, range: range, travel: geometry.travel)
         }
